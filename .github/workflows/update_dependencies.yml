@@ -80,4 +80,4 @@ jobs:
           delete-branch: true
           title: "[BOT] Update dependencies"
           body: ${{ steps.record.outputs.body }}
-          labels: dependencies
+          labels: dependencies, github_actions

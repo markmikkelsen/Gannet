@@ -633,15 +633,35 @@ for kk = 1:length(vox)
                         if length(MRS_struct.p.target) == 3 && all(ismember(MRS_struct.p.target,{'EtOH','GABA','GSH'}))
                             residPlot2(weightRange) = NaN;
                             hold on;
-                            plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b' , ...
+                            p = plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b' , ...
                                 freq(freqbounds), GSHgaussModel(GaussModelParam,freq(freqbounds)), 'r', ...
                                 freq(freqbounds), residPlot2, 'k');
                             plot(freq(freqbounds(ChoRange)), residPlot(ChoRange), 'Color', [255 160 64]/255);
                             hold off;
                         else
-                            plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b' , ...
+                            p = plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b' , ...
                                 freq(freqbounds), GSHgaussModel(GaussModelParam,freq(freqbounds)), 'r', ...
                                 freq(freqbounds), residPlot2, 'k');
+                        end
+                        if MRS_struct.p.show_fits
+                            % Plot each Gaussian (plus baseline) separately
+                            set(p(2), 'LineWidth', 1);
+                            if MRS_struct.p.TE(ii) < 100
+                                amplParams = 1:3:13;
+                            else
+                                amplParams = 1:3:16;
+                            end
+                            hold on;
+                            for mm = 1:length(amplParams)
+                                peakParam = GaussModelParam;
+                                peakParam(setdiff(amplParams, amplParams(mm))) = 0;
+                                plot(freq(freqbounds), GSHgaussModel(peakParam,freq(freqbounds)));
+                            end
+                            % Plot the baseline separately
+                            baselineParam = GaussModelParam;
+                            baselineParam(amplParams) = 0;
+                            plot(freq(freqbounds), GSHgaussModel(baselineParam,freq(freqbounds)), 'LineWidth', 1, 'Color', '#FCAF0A');
+                            hold off;
                         end
                         set(gca, 'XLim', [1.8 4.2], 'FontSize', 10 - font_size_adj);
                         
@@ -666,15 +686,31 @@ for kk = 1:length(vox)
                         residPlot2 = residPlot;
                         residPlot2(weightRange) = NaN;
                         hold on;
-                        plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b', ...
+                        p = plot(freq(plotbounds), real(DIFF(ii,plotbounds)), 'b', ...
                             freq(freqbounds), GABAGlxModel(GaussModelParam,freq(freqbounds)), 'r', ...
                             freq(freqbounds), residPlot2, 'k');
+                        if MRS_struct.p.show_fits
+                            set(p(2), 'LineWidth', 1);
+                        end
                         % Plot weighted portion of residuals in different color
                         if MRS_struct.p.HERMES && any(strcmp(MRS_struct.p.vendor,{'Philips','Philips_data','Philips_raw'}))
                             plot(freq(freqbounds(ChoRange)), residPlot(ChoRange), 'Color', [255 160 64]/255);
                             plot(freq(freqbounds(GlxDownfieldRange)), residPlot(GlxDownfieldRange), 'Color', [255 160 64]/255);
                         else
                             plot(freq(freqbounds(ChoRange)), residPlot(ChoRange), 'Color', [255 160 64]/255);
+                        end
+                        if MRS_struct.p.show_fits
+                            % Plot the two Glx Gaussians (plus baseline) separately
+                            Gauss1 = GaussModelParam;
+                            Gauss1([4 7]) = 0;
+                            Gauss2 = GaussModelParam;
+                            Gauss2([1 7]) = 0;
+                            plot(freq(freqbounds), GABAGlxModel(Gauss1,freq(freqbounds)));
+                            plot(freq(freqbounds), GABAGlxModel(Gauss2,freq(freqbounds)));
+                            % Plot the baseline separately
+                            baselineParam = GaussModelParam;
+                            baselineParam([1 4 7]) = 0;
+                            plot(freq(freqbounds), GABAGlxModel(baselineParam,freq(freqbounds)), 'LineWidth', 1, 'Color', '#FCAF0A');
                         end
                         hold off;
                         set(gca, 'XLim', [2.7 4.2], 'FontSize', 10 - font_size_adj);

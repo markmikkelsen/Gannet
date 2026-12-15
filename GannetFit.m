@@ -440,7 +440,7 @@ for kk = 1:length(vox)
                         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
                         
                         freqbounds = find(freq <= 4.1 & freq >= 2.79);
-                        plotbounds = find(freq <= 4.2 & freq >= 2.7);
+                        plotbounds = find(freq <= 4.2 & freq >= 2.6);
                         
                         GABAbounds = freq <= 3.2 & freq >= 2.79;
                         Glxbounds  = freq <= 4.1 & freq >= 3.45;
@@ -713,7 +713,7 @@ for kk = 1:length(vox)
                             plot(freq(freqbounds), GABAGlxModel(baselineParam,freq(freqbounds)), 'LineWidth', 1, 'Color', '#FCAF0A');
                         end
                         hold off;
-                        set(gca, 'XLim', [2.7 4.2], 'FontSize', 10 - font_size_adj);
+                        set(gca, 'XLim', [2.6 4.2], 'FontSize', 10 - font_size_adj);
                         
                     case 'EtOH'
                         residPlot = residPlot + metabmin - max(residPlot);

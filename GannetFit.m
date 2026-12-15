@@ -157,8 +157,8 @@ for kk = 1:length(vox)
                             
                         else
                             
-                            freqbounds = find(freq <= 3.55 & freq >= 2.79);
-                            plotbounds = find(freq <= 3.6 & freq >= 2.7);
+                            freqbounds = find(freq <= 3.55 & freq >= 2.7);
+                            plotbounds = find(freq <= 3.6 & freq >= 2.6);
                             
                             maxinGABA = abs(max(real(DIFF(ii,freqbounds))) - min(real(DIFF(ii,freqbounds))));
                             grad_points = (real(DIFF(ii,freqbounds(end))) - real(DIFF(ii,freqbounds(1)))) ./ abs(freqbounds(end) - freqbounds(1));
@@ -214,11 +214,11 @@ for kk = 1:length(vox)
                         %   GSH
                         %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
                         
-                        freqbounds = find(freq <= 3.5 & freq >= 2.25);
+                        freqbounds = find(freq <= 3.5 & freq >= 2.1);
                         plotbounds = find(freq <= 4.2 & freq >= 1.75);
                         
-                        GSHbounds = freq <= 3.3 & freq >= 2.85;
-                        Aspbounds = freq <= 2.85 & freq >= 2.25;
+                        GSHbounds = freq <= 3.1 & freq >= 2.8;
+                        Aspbounds = freq <= 2.8 & freq >= 2.3;
                         
                         maxinGSH = max(abs(real(DIFF(ii,GSHbounds))));
                         [maxinAsp, maxInd] = max(abs(real(DIFF(ii,Aspbounds))));
@@ -337,7 +337,7 @@ for kk = 1:length(vox)
                         
                         % Range to determine residuals for GSH
                         residfreq = freq(freqbounds);
-                        residGSH  = resid(residfreq <= 3.3 & residfreq >= 2.82);
+                        residGSH  = resid(residfreq <= 3.1 & residfreq >= 2.82);
                         
                         MRS_struct.out.(vox{kk}).(target{jj}).FitError(ii) = 100 * std(residGSH) / GSHheight;
                         sigma = sqrt(1/(2*(abs(GSHGaussModelParam(2)))));
@@ -443,7 +443,7 @@ for kk = 1:length(vox)
                         plotbounds = find(freq <= 4.2 & freq >= 2.7);
                         
                         GABAbounds = freq <= 3.2 & freq >= 2.79;
-                        Glxbounds  = freq <= 4.1 & freq >= 3.4;
+                        Glxbounds  = freq <= 4.1 & freq >= 3.45;
                         
                         maxinGABA   = max(real(DIFF(ii,GABAbounds)));
                         maxinGlx    = max(real(DIFF(ii,Glxbounds)));
@@ -1060,7 +1060,7 @@ for kk = 1:length(vox)
                 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
                 Glu_SUM = SUM(ii,:);
-                freqbounds = find(freq <= 2.43 & freq >= 2.25);
+                freqbounds = find(freq <= 2.47 & freq >= 2.22);
 
                 maxinGlu    = max(real(Glu_SUM(freqbounds)));
                 grad_points = (real(Glu_SUM(freqbounds(end))) - real(Glu_SUM(freqbounds(1)))) ./ abs(freqbounds(end) - freqbounds(1)); %in points

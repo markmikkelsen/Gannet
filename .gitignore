@@ -2,4 +2,7 @@
 .vscode/
 *.asv
 tests/data/
-tmp/    
+tmp/
+
+# temporary; remove in v3.6
+lib/

@@ -25,7 +25,7 @@ If a change alters user-facing behavior (options, inputs, outputs, field names o
 
 ## Requirements
 
-- MATLAB (developed on the latest release on macOS) with the Image Processing, Optimization, Signal Processing, and Statistics and Machine Learning toolboxes (`ToolboxCheck.m` enforces this).
+- MATLAB with the Image Processing, Optimization, Signal Processing, and Statistics and Machine Learning toolboxes (`ToolboxCheck.m` enforces this).
 - SPM12 is needed only for `GannetCoRegister` and `GannetSegment`. It is not installed in CI, so those modules have no automated tests.
 - Ghostscript is optional. With the bundled `export_fig`, it is needed only for `p.append` (merging PDF outputs).
 - Gannet and Osprey share function names. If Osprey is on the path, Gannet can call the wrong functions.
@@ -71,7 +71,7 @@ Gannet reports water-referenced values in institutional units (i.u.), not absolu
 - `MRS_struct.out`: results, e.g. `MRS_struct.out.(vox{kk}).GABA.Area(ii)`, along with FitError, FWHM, SNR, the tissue fractions and the concentrations.
 - `MRS_struct.metabfile` and `MRS_struct.waterfile`: the input filenames.
 - `MRS_struct.mask`: co-registration output (mask filenames, T1 slices for the figures, MNI overlap when `p.normalize` is on).
-- `MRS_struct.info`: run timestamps and version strings. The docs still list `MRS_struct.version` and `MRS_struct.loadtime`; the code now uses `MRS_struct.info.version` and `MRS_struct.info.datetime`.
+- `MRS_struct.info`: `info.datetime` (when each module was run) and `info.version` (version strings).
 - The loop indices follow fixed conventions throughout: `ii` = dataset/subject, `kk` = voxel (`p.vox`, more than one for PRIAM), `jj` = target metabolite. Many helpers read the current dataset from `MRS_struct.ii`.
 
 ### Inside GannetLoad

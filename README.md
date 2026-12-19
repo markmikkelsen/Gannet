@@ -108,7 +108,7 @@ Gannet uses a form of [semantic versioning](https://semver.org/) in the style 'x
 
 ### Use of AI in development
 
-In the interest of full transparency, Gannet is developed with the assistance of AI tools, primarily [Claude](https://claude.ai) (Anthropic). All AI-generated code is always inspected by the lead developer before it is published publicly.
+In the interest of full transparency, Gannet is developed with the assistance of AI tools, primarily [Claude](https://claude.ai) (Anthropic). All AI-generated code is always inspected by the lead developer before it is published publicly. See [CONTRIBUTING.md](CONTRIBUTING.md#use-of-ai-in-development) for how AI-assisted changes are reviewed and credited.
 
 ## Creator
 

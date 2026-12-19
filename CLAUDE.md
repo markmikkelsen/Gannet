@@ -25,7 +25,7 @@ If a change alters user-facing behavior (options, inputs, outputs, field names o
 
 ## Requirements
 
-- MATLAB (developed on the latest release on macOS) with the Image Processing, Optimization, Signal Processing, and Statistics and Machine Learning toolboxes (`ToolboxCheck.m` enforces this).
+- MATLAB with the Image Processing, Optimization, Signal Processing, and Statistics and Machine Learning toolboxes (`ToolboxCheck.m` enforces this).
 - SPM12 is needed only for `GannetCoRegister` and `GannetSegment`. It is not installed in CI, so those modules have no automated tests.
 - Ghostscript is optional. With the bundled `export_fig`, it is needed only for `p.append` (merging PDF outputs).
 - Gannet and Osprey share function names. If Osprey is on the path, Gannet can call the wrong functions.

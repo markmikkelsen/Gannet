@@ -71,7 +71,7 @@ Gannet reports water-referenced values in institutional units (i.u.), not absolu
 - `MRS_struct.out`: results, e.g. `MRS_struct.out.(vox{kk}).GABA.Area(ii)`, along with FitError, FWHM, SNR, the tissue fractions and the concentrations.
 - `MRS_struct.metabfile` and `MRS_struct.waterfile`: the input filenames.
 - `MRS_struct.mask`: co-registration output (mask filenames, T1 slices for the figures, MNI overlap when `p.normalize` is on).
-- `MRS_struct.info`: run timestamps and version strings. The docs still list `MRS_struct.version` and `MRS_struct.loadtime`; the code now uses `MRS_struct.info.version` and `MRS_struct.info.datetime`.
+- `MRS_struct.info`: `info.datetime` (when each module was run) and `info.version` (version strings).
 - The loop indices follow fixed conventions throughout: `ii` = dataset/subject, `kk` = voxel (`p.vox`, more than one for PRIAM), `jj` = target metabolite. Many helpers read the current dataset from `MRS_struct.ii`.
 
 ### Inside GannetLoad
